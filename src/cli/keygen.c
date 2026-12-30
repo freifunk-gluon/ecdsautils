@@ -89,7 +89,7 @@ static inline void usage(const char *command) {
 }
 
 void keygen(const char *command, int argc, char **argv) {
-  char c;
+  int c;
 
   while ((c = getopt(argc, argv, "sph")) != -1) {
     switch (c) {
