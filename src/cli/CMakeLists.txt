@@ -3,8 +3,8 @@ add_definitions(-DECDSAUTIL_VERSION="${ECDSAUTIL_VERSION}")
 
 add_executable(ecdsautil ecdsautil.c keygen.c sign.c verify.c hexutil.c random.c version.c sha256_file.c set.c)
 
-set_target_properties(ecdsautil PROPERTIES COMPILE_FLAGS "-std=c99 -Wall ${LIBUECC_CFLAGS_OTHER}" LINK_FLAGS "${LIBUECC_LDFLAGS_OTHER}")
-target_link_libraries(ecdsautil libecdsautil ${LIBUECC_LIBRARIES})
+set_target_properties(ecdsautil PROPERTIES COMPILE_FLAGS "-std=c99 -Wall ${libuecc_CFLAGS_OTHER}" LINK_FLAGS "${libuecc_LDFLAGS_OTHER}")
+target_link_libraries(ecdsautil libecdsautil ${libuecc_LIBRARIES})
 
 install(TARGETS ecdsautil RUNTIME DESTINATION bin)
 
