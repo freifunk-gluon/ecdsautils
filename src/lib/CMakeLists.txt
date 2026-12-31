@@ -13,10 +13,10 @@ add_library(libecdsautil
 set_target_properties(libecdsautil PROPERTIES
   OUTPUT_NAME ecdsautil
   SOVERSION ${ECDSAUTIL_ABI}
-  COMPILE_FLAGS "-Wall -std=c99 ${LIBUECC_CFLAGS_OTHER}"
-  LINK_FLAGS "${LIBUECC_LDFLAGS_OTHER}"
+  COMPILE_FLAGS "-Wall -std=c99 ${libuecc_CFLAGS_OTHER}"
+  LINK_FLAGS "${libuecc_LDFLAGS_OTHER}"
 )
-target_link_libraries(libecdsautil ${LIBUECC_LIBRARIES})
+target_link_libraries(libecdsautil ${libuecc_LIBRARIES})
 
 install(TARGETS libecdsautil
   ARCHIVE DESTINATION ${LIBDIR}

@@ -1,23 +1,23 @@
 # Defines the following variables:
-#  LIBUECC_FOUND
-#  LIBUECC_INCLUDE_DIR
-#  LIBUECC_LIBRARIES
-#  LIBUECC_CFLAGS_OTHER
-#  LIBUECC_LDFLAGS_OTHER
+#  libuecc_FOUND
+#  libuecc_INCLUDE_DIR
+#  libuecc_LIBRARIES
+#  libuecc_CFLAGS_OTHER
+#  libuecc_LDFLAGS_OTHER
 
 
 find_package(PkgConfig REQUIRED QUIET)
 
 pkg_check_modules(_LIBUECC libuecc>=6)
 
-find_path(LIBUECC_INCLUDE_DIR NAMES libuecc/ecc.h HINTS ${_LIBUECC_INCLUDE_DIRS} NO_CMAKE_FIND_ROOT_PATH)
-find_path(LIBUECC_INCLUDE_DIR NAMES libuecc/ecc.h HINTS ${_LIBUECC_INCLUDE_DIRS})
+find_path(libuecc_INCLUDE_DIR NAMES libuecc/ecc.h HINTS ${_LIBUECC_INCLUDE_DIRS} NO_CMAKE_FIND_ROOT_PATH)
+find_path(libuecc_INCLUDE_DIR NAMES libuecc/ecc.h HINTS ${_LIBUECC_INCLUDE_DIRS})
 
-find_library(LIBUECC_LIBRARIES NAMES uecc HINTS ${_LIBUECC_LIBRARY_DIRS} NO_CMAKE_FIND_ROOT_PATH)
-find_library(LIBUECC_LIBRARIES NAMES uecc HINTS ${_LIBUECC_LIBRARY_DIRS})
+find_library(libuecc_LIBRARIES NAMES uecc HINTS ${_LIBUECC_LIBRARY_DIRS} NO_CMAKE_FIND_ROOT_PATH)
+find_library(libuecc_LIBRARIES NAMES uecc HINTS ${_LIBUECC_LIBRARY_DIRS})
 
-set(LIBUECC_CFLAGS_OTHER "${_LIBUECC_CFLAGS_OTHER}" CACHE STRING "Additional compiler flags for libuecc")
-set(LIBUECC_LDFLAGS_OTHER "${_LIBUECC_LDFLAGS_OTHER}" CACHE STRING "Additional linker flags for libuecc")
+set(libuecc_CFLAGS_OTHER "${_LIBUECC_CFLAGS_OTHER}" CACHE STRING "Additional compiler flags for libuecc")
+set(libuecc_LDFLAGS_OTHER "${_LIBUECC_LDFLAGS_OTHER}" CACHE STRING "Additional linker flags for libuecc")
 
-find_package_handle_standard_args(libuecc REQUIRED_VARS LIBUECC_LIBRARIES LIBUECC_INCLUDE_DIR)
-mark_as_advanced(LIBUECC_INCLUDE_DIR LIBUECC_LIBRARIES LIBUECC_CFLAGS_OTHER LIBUECC_LDFLAGS_OTHER)
+find_package_handle_standard_args(libuecc REQUIRED_VARS libuecc_LIBRARIES libuecc_INCLUDE_DIR)
+mark_as_advanced(libuecc_INCLUDE_DIR libuecc_LIBRARIES libuecc_CFLAGS_OTHER libuecc_LDFLAGS_OTHER)
