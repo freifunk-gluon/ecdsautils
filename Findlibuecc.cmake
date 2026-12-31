@@ -1,5 +1,4 @@
 # Defines the following variables:
-#  LIBUECC_FOUND
 #  LIBUECC_INCLUDE_DIR
 #  LIBUECC_LIBRARIES
 #  LIBUECC_CFLAGS_OTHER
